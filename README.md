@@ -65,7 +65,7 @@ cd Core && swift run spacemark-render ../Samples/sample.md --serif --dark > /tmp
 
 ## Credits
 
-- Typeface: [Geist and Geist Mono](https://vercel.com/font) by Vercel, SIL Open Font License 1.1 (`Core/Sources/SpacemarkCore/Resources/OFL-Geist.txt`). Serif mode uses Geist Serif (same licence).
+- Typeface: [Geist and Geist Mono](https://vercel.com/font) by Vercel, SIL Open Font License 1.1 (`Core/Sources/SpacemarkAssets/Resources/OFL-Geist.txt`). Serif mode uses Geist Serif (same licence). The fonts are not covered by the MIT licence of the code.
 - Parser: swift-markdown, Apache License 2.0. Editor: Milkdown, MIT.
 - Icons: [Moji](https://mojilibrary.com) (smooth), MIT. Until Moji has them, the formatting icons in `Editor/icons/` are placeholders from [Remix Icon](https://remixicon.com), Apache License 2.0.
 - Styling follows the systm RichText component.
