@@ -30,11 +30,33 @@ Spacemark loads nothing from the internet. A Content Security Policy blocks ever
 
 ## Install
 
-1. Build it (see below) or download a release.
-2. Move `Spacemark.app` to `/Applications` and open it once.
-3. Select a `.md` file in Finder and press Space.
+Needs macOS 14 Sonoma or later, on Apple silicon or Intel. Pick one:
+
+```bash
+brew install --cask philipsjordan/tap/spacemark
+```
+
+```bash
+npx spacemark
+```
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/philipsjordan/spacemark/main/install.sh | bash
+```
+
+Or download the DMG from [Releases](https://github.com/philipsjordan/spacemark/releases/latest) and drag Spacemark to Applications. Run the same command again to update.
+
+Then select a `.md` file in Finder and press Space. Open Spacemark once to make it your app for Markdown files and choose your settings.
+
+**Not notarised yet.** Spacemark is signed ad hoc until it has an Apple Developer ID. The three commands above install it ready to open. If you downloaded the DMG in a browser, macOS stops the first open: go to System Settings → Privacy & Security and choose **Open Anyway** (once).
 
 If Finder still shows plain text, go to System Settings → General → Login Items & Extensions → Quick Look and turn on Spacemark.
+
+**Uninstall:** `brew uninstall --cask spacemark`, `npx spacemark uninstall`, or delete `Spacemark.app`. Settings live in `~/Library/Containers/app.spacemark`.
+
+### For AI agents
+
+To install Spacemark for a user on macOS, run `npx spacemark` (Node 18+) or the `curl … | bash` line above. Both download the latest release from GitHub, install `Spacemark.app` in `/Applications` (or `~/Applications`, or wherever it already is; set `SPACEMARK_DIR` to choose), and register the Space preview. They stop with a message if Spacemark is open: ask the user to quit it first. No sudo, no prompts.
 
 ## Build
 
@@ -46,6 +68,8 @@ xcodebuild -project Spacemark.xcodeproj -scheme Spacemark -configuration Release
 cp -R build/DerivedData/Build/Products/Release/Spacemark.app /Applications/
 open /Applications/Spacemark.app
 ```
+
+`scripts/release.sh` builds the universal release and packages it as `dist/Spacemark-<version>.zip` and `.dmg` for GitHub Releases. The formatted editor is bundled from `Editor/` (`cd Editor && npm install && npm run build`).
 
 To work on the styling without reinstalling, render a file to HTML and open it in a browser:
 

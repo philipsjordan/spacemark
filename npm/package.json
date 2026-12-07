@@ -1,0 +1,14 @@
+{
+  "name": "spacemark",
+  "version": "0.1.0",
+  "description": "Installs Spacemark, a free Markdown preview (press Space in Finder) and editor for macOS.",
+  "bin": { "spacemark": "bin/spacemark.js" },
+  "files": ["bin"],
+  "os": ["darwin"],
+  "engines": { "node": ">=18" },
+  "keywords": ["markdown", "macos", "quicklook", "preview", "editor"],
+  "homepage": "https://github.com/philipsjordan/spacemark",
+  "repository": { "type": "git", "url": "git+https://github.com/philipsjordan/spacemark.git", "directory": "npm" },
+  "author": "Jordan Philips",
+  "license": "MIT"
+}
