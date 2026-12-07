@@ -859,10 +859,13 @@ function saved(id) {
   if (changed !== entry.changed) { entry.changed = changed; post({ type: changed ? 'change' : 'revert', id }); }
 }
 
-/** Shows a tab's pane (with a short fade) and makes its editor the one the bar works on. */
+/**
+ * Shows a tab's pane (with a short fade) and makes its editor the one the bar works on. A tab's window can appear
+ * before its document has loaded: the id is remembered, and load() shows the pane as soon as it exists.
+ */
 function show(id) {
+  if (id === activeId) return;
   const entry = docs.get(id);
-  if (!entry || id === activeId) return;
   const previous = docs.get(activeId);
   if (previous) previous.scroll = window.scrollY;
   closeMenu();
@@ -871,8 +874,8 @@ function show(id) {
   hover(null);
   for (const [key, doc] of docs) doc.pane.toggleAttribute('data-active', key === id);
   activeId = id;
-  editor = entry.editor;
-  window.scrollTo(0, entry.scroll);
+  editor = entry?.editor ?? null;
+  window.scrollTo(0, entry?.scroll ?? 0);
   if (editor) update();
 }
 
