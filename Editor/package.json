@@ -1,0 +1,17 @@
+{
+  "name": "spacemark-editor",
+  "private": true,
+  "description": "The WYSIWYG editor inside Spacemark's Edit mode. Built into App/Resources/editor.js.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/icons.mjs && esbuild src/editor.js --bundle --minify --format=iife --target=safari17 --define:TEST=false --outfile=../App/Resources/editor.js"
+  },
+  "dependencies": {
+    "@milkdown/kit": "^7"
+  },
+  "devDependencies": {
+    "@mojilibrary/react": "^0.7.0",
+    "esbuild": "^0.25"
+  }
+}

@@ -1,0 +1,559 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		030E4F6F899A10E4B10D7862 /* MainMenu.swift in Sources */ = {isa = PBXBuildFile; fileRef = F049EF16CDD0965689027B2C /* MainMenu.swift */; };
+		0CE09D06357B4215E48A27DE /* PreviewProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = D6407A92E7EB8A89962B408D /* PreviewProvider.swift */; };
+		0E3662C6EAD1EAD6BF15F4B2 /* ViewerPrefs.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1D1A15FADB1DBC3413DCF9BA /* ViewerPrefs.swift */; };
+		2B7988A1A25E084F7C2DF7C0 /* TabStrip.swift in Sources */ = {isa = PBXBuildFile; fileRef = E6970879C7739A1D55F8A74A /* TabStrip.swift */; };
+		330A7171C6723FADF07B0D2D /* MarkdownHighlighter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2BAF22087B443381C5BE47DB /* MarkdownHighlighter.swift */; };
+		3B63B1D05ABCB615A67BD649 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6C1DB6DC23C5FB6C7B067080 /* AppDelegate.swift */; };
+		3D0DE20407E80C6B48A683B9 /* SpacemarkPreview.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = F01C4677D840B3B40D129980 /* SpacemarkPreview.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		4128387C9B7C776445BF5788 /* editor.js in Resources */ = {isa = PBXBuildFile; fileRef = AF5908D9E1E5B2F6113B85F4 /* editor.js */; };
+		48A67D643ECB492FF503989B /* DocumentWindow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8EFE8D889B07B1B326BBF2E5 /* DocumentWindow.swift */; };
+		67674616AA6F3B87EA348968 /* MarkdownDocument.swift in Sources */ = {isa = PBXBuildFile; fileRef = E7E0C56AA195F5C0CB7C76A1 /* MarkdownDocument.swift */; };
+		6E909E2E10061BC8636D27C3 /* SpacemarkCore in Frameworks */ = {isa = PBXBuildFile; productRef = 15B3222E984ACF84D56F82E9 /* SpacemarkCore */; };
+		7C59AD17AE58BCAB58955D12 /* RichEditorController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3C45DAA04AAAE73CBDADD2EB /* RichEditorController.swift */; };
+		7E0C6B05BA8DB31D62198836 /* MojiIcons.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1F99773EB5F65699A9456E47 /* MojiIcons.swift */; };
+		96DF1DFAC99EEA0DBE0A9D89 /* SetupView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 32CB4D0DF0D10F3C90B89B0D /* SetupView.swift */; };
+		A686172A87CFC37EC6DA5E60 /* SystmSegmentedControl.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A13F0B90B7977A61BE4E15F /* SystmSegmentedControl.swift */; };
+		C36DED86A6BD7ED73AC39215 /* AppIcon.icon in Resources */ = {isa = PBXBuildFile; fileRef = E91FF540EEE42E190670A355 /* AppIcon.icon */; };
+		D0F4D41BB05B5AA15BB91312 /* EditorController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3224AA81CD47DC741CD075D2 /* EditorController.swift */; };
+		DACDB5E7EA60BAB48DA1C5F9 /* SystemSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1EBA8F2C589E939A6D3380BC /* SystemSettings.swift */; };
+		F9F73D61DDA24A4592D75624 /* SpacemarkAssets in Frameworks */ = {isa = PBXBuildFile; productRef = 652D36E32D7BD8DF53BEA3E1 /* SpacemarkAssets */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		BFD1F4D04C1DCDF994599D56 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 0EF927CFCB92F4DCAB071F09 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 59E3BD2AAB05EE3376FBBB0C;
+			remoteInfo = SpacemarkPreview;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		BAE84FD1093D08D7F664C794 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				3D0DE20407E80C6B48A683B9 /* SpacemarkPreview.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		108830CA636027CA602C24E4 /* Spacemark.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Spacemark.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		1D1A15FADB1DBC3413DCF9BA /* ViewerPrefs.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewerPrefs.swift; sourceTree = "<group>"; };
+		1EBA8F2C589E939A6D3380BC /* SystemSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SystemSettings.swift; sourceTree = "<group>"; };
+		1F99773EB5F65699A9456E47 /* MojiIcons.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MojiIcons.swift; sourceTree = "<group>"; };
+		2A13F0B90B7977A61BE4E15F /* SystmSegmentedControl.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SystmSegmentedControl.swift; sourceTree = "<group>"; };
+		2BAF22087B443381C5BE47DB /* MarkdownHighlighter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MarkdownHighlighter.swift; sourceTree = "<group>"; };
+		3224AA81CD47DC741CD075D2 /* EditorController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EditorController.swift; sourceTree = "<group>"; };
+		32CB4D0DF0D10F3C90B89B0D /* SetupView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SetupView.swift; sourceTree = "<group>"; };
+		3C45DAA04AAAE73CBDADD2EB /* RichEditorController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RichEditorController.swift; sourceTree = "<group>"; };
+		5D9DCDF3D79B16470EC29B99 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		5ECABE2B3D5FD1A5B1B8C0D3 /* Spacemark.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Spacemark.entitlements; sourceTree = "<group>"; };
+		6AB0D6E8AB30FE42611A33DD /* Core */ = {isa = PBXFileReference; lastKnownFileType = folder; name = Core; path = Core; sourceTree = SOURCE_ROOT; };
+		6C1DB6DC23C5FB6C7B067080 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
+		8EFE8D889B07B1B326BBF2E5 /* DocumentWindow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DocumentWindow.swift; sourceTree = "<group>"; };
+		AF5908D9E1E5B2F6113B85F4 /* editor.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = editor.js; sourceTree = "<group>"; };
+		D6407A92E7EB8A89962B408D /* PreviewProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PreviewProvider.swift; sourceTree = "<group>"; };
+		D96E9BF2264268A3FD4DFB28 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		D9ADC3D0A3D8D951BE27D195 /* SpacemarkPreview.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = SpacemarkPreview.entitlements; sourceTree = "<group>"; };
+		E6970879C7739A1D55F8A74A /* TabStrip.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TabStrip.swift; sourceTree = "<group>"; };
+		E7E0C56AA195F5C0CB7C76A1 /* MarkdownDocument.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MarkdownDocument.swift; sourceTree = "<group>"; };
+		E91FF540EEE42E190670A355 /* AppIcon.icon */ = {isa = PBXFileReference; lastKnownFileType = wrapper.icon; path = AppIcon.icon; sourceTree = "<group>"; };
+		F01C4677D840B3B40D129980 /* SpacemarkPreview.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = SpacemarkPreview.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		F049EF16CDD0965689027B2C /* MainMenu.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainMenu.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		5E6F6816F06191B3C9C87DAC /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				6E909E2E10061BC8636D27C3 /* SpacemarkCore in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		CF5F54793BAFF6307DD4D727 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				F9F73D61DDA24A4592D75624 /* SpacemarkAssets in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		00FED4F30BF70A2DA4018837 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				AF5908D9E1E5B2F6113B85F4 /* editor.js */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		2D6F6B6F910BC9D0142D0F60 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				6C1DB6DC23C5FB6C7B067080 /* AppDelegate.swift */,
+				E91FF540EEE42E190670A355 /* AppIcon.icon */,
+				8EFE8D889B07B1B326BBF2E5 /* DocumentWindow.swift */,
+				3224AA81CD47DC741CD075D2 /* EditorController.swift */,
+				D96E9BF2264268A3FD4DFB28 /* Info.plist */,
+				F049EF16CDD0965689027B2C /* MainMenu.swift */,
+				E7E0C56AA195F5C0CB7C76A1 /* MarkdownDocument.swift */,
+				2BAF22087B443381C5BE47DB /* MarkdownHighlighter.swift */,
+				1F99773EB5F65699A9456E47 /* MojiIcons.swift */,
+				3C45DAA04AAAE73CBDADD2EB /* RichEditorController.swift */,
+				32CB4D0DF0D10F3C90B89B0D /* SetupView.swift */,
+				5ECABE2B3D5FD1A5B1B8C0D3 /* Spacemark.entitlements */,
+				1EBA8F2C589E939A6D3380BC /* SystemSettings.swift */,
+				2A13F0B90B7977A61BE4E15F /* SystmSegmentedControl.swift */,
+				E6970879C7739A1D55F8A74A /* TabStrip.swift */,
+				1D1A15FADB1DBC3413DCF9BA /* ViewerPrefs.swift */,
+				00FED4F30BF70A2DA4018837 /* Resources */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		50CB99AFF3F65B3139B354F9 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				108830CA636027CA602C24E4 /* Spacemark.app */,
+				F01C4677D840B3B40D129980 /* SpacemarkPreview.appex */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		9488E37B128538ECD466C26C /* Extension */ = {
+			isa = PBXGroup;
+			children = (
+				5D9DCDF3D79B16470EC29B99 /* Info.plist */,
+				D6407A92E7EB8A89962B408D /* PreviewProvider.swift */,
+				D9ADC3D0A3D8D951BE27D195 /* SpacemarkPreview.entitlements */,
+			);
+			path = Extension;
+			sourceTree = "<group>";
+		};
+		B4A6913443DA8CE8433B7B75 /* Packages */ = {
+			isa = PBXGroup;
+			children = (
+				6AB0D6E8AB30FE42611A33DD /* Core */,
+			);
+			name = Packages;
+			sourceTree = "<group>";
+		};
+		D1481D9594A4ADCB199E1C72 = {
+			isa = PBXGroup;
+			children = (
+				2D6F6B6F910BC9D0142D0F60 /* App */,
+				9488E37B128538ECD466C26C /* Extension */,
+				B4A6913443DA8CE8433B7B75 /* Packages */,
+				50CB99AFF3F65B3139B354F9 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		59E3BD2AAB05EE3376FBBB0C /* SpacemarkPreview */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A83D4091A652586EF4976675 /* Build configuration list for PBXNativeTarget "SpacemarkPreview" */;
+			buildPhases = (
+				521B41048C00C5F6833EFC99 /* Sources */,
+				5E6F6816F06191B3C9C87DAC /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = SpacemarkPreview;
+			packageProductDependencies = (
+				15B3222E984ACF84D56F82E9 /* SpacemarkCore */,
+			);
+			productName = SpacemarkPreview;
+			productReference = F01C4677D840B3B40D129980 /* SpacemarkPreview.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+		98031D0A2A6C1530E4ED9E10 /* Spacemark */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 74D477D42285116F35EE1CD1 /* Build configuration list for PBXNativeTarget "Spacemark" */;
+			buildPhases = (
+				090F0C72CBBF70E501574C1F /* Sources */,
+				18CBAF8B0E551517BE1E7BFD /* Resources */,
+				CF5F54793BAFF6307DD4D727 /* Frameworks */,
+				BAE84FD1093D08D7F664C794 /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				B37A9B15D52B2F14F68DAA2E /* PBXTargetDependency */,
+			);
+			name = Spacemark;
+			packageProductDependencies = (
+				652D36E32D7BD8DF53BEA3E1 /* SpacemarkAssets */,
+			);
+			productName = Spacemark;
+			productReference = 108830CA636027CA602C24E4 /* Spacemark.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		0EF927CFCB92F4DCAB071F09 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					59E3BD2AAB05EE3376FBBB0C = {
+						ProvisioningStyle = Manual;
+					};
+					98031D0A2A6C1530E4ED9E10 = {
+						ProvisioningStyle = Manual;
+					};
+				};
+			};
+			buildConfigurationList = 0C791F707DC0242C6AB8B08E /* Build configuration list for PBXProject "Spacemark" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = D1481D9594A4ADCB199E1C72;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				9B739E6EF221B5AEEB48223B /* XCLocalSwiftPackageReference "Core" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 50CB99AFF3F65B3139B354F9 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				98031D0A2A6C1530E4ED9E10 /* Spacemark */,
+				59E3BD2AAB05EE3376FBBB0C /* SpacemarkPreview */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		18CBAF8B0E551517BE1E7BFD /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C36DED86A6BD7ED73AC39215 /* AppIcon.icon in Resources */,
+				4128387C9B7C776445BF5788 /* editor.js in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		090F0C72CBBF70E501574C1F /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				3B63B1D05ABCB615A67BD649 /* AppDelegate.swift in Sources */,
+				48A67D643ECB492FF503989B /* DocumentWindow.swift in Sources */,
+				D0F4D41BB05B5AA15BB91312 /* EditorController.swift in Sources */,
+				030E4F6F899A10E4B10D7862 /* MainMenu.swift in Sources */,
+				67674616AA6F3B87EA348968 /* MarkdownDocument.swift in Sources */,
+				330A7171C6723FADF07B0D2D /* MarkdownHighlighter.swift in Sources */,
+				7E0C6B05BA8DB31D62198836 /* MojiIcons.swift in Sources */,
+				7C59AD17AE58BCAB58955D12 /* RichEditorController.swift in Sources */,
+				96DF1DFAC99EEA0DBE0A9D89 /* SetupView.swift in Sources */,
+				DACDB5E7EA60BAB48DA1C5F9 /* SystemSettings.swift in Sources */,
+				A686172A87CFC37EC6DA5E60 /* SystmSegmentedControl.swift in Sources */,
+				2B7988A1A25E084F7C2DF7C0 /* TabStrip.swift in Sources */,
+				0E3662C6EAD1EAD6BF15F4B2 /* ViewerPrefs.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		521B41048C00C5F6833EFC99 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				0CE09D06357B4215E48A27DE /* PreviewProvider.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		B37A9B15D52B2F14F68DAA2E /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 59E3BD2AAB05EE3376FBBB0C /* SpacemarkPreview */;
+			targetProxy = BFD1F4D04C1DCDF994599D56 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		269B52126D1B68E113449EEC /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = App/Spacemark.entitlements;
+				COMBINE_HIDPI_IMAGES = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = App/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = app.spacemark;
+				SDKROOT = macosx;
+			};
+			name = Release;
+		};
+		7A2DCB0AA2FB3766A41C47F1 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Manual;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEAD_CODE_STRIPPING = YES;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEPLOYMENT_POSTPROCESSING = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 0.1.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				STRIP_INSTALLED_PRODUCT = YES;
+				STRIP_STYLE = all;
+				STRIP_SWIFT_SYMBOLS = YES;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-Osize";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		D5A0A3A93581B3A23762B8AC /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = App/Spacemark.entitlements;
+				COMBINE_HIDPI_IMAGES = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = App/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = app.spacemark;
+				SDKROOT = macosx;
+			};
+			name = Debug;
+		};
+		E41754B949BDD6035265D11D /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = Extension/SpacemarkPreview.entitlements;
+				COMBINE_HIDPI_IMAGES = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Extension/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@executable_path/../../../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = app.spacemark.preview;
+				SDKROOT = macosx;
+			};
+			name = Release;
+		};
+		EB3A5CCC6083E21F3C515DE5 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Manual;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 0.1.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		EE5E60A3818F2E0C0FDDA1F6 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = Extension/SpacemarkPreview.entitlements;
+				COMBINE_HIDPI_IMAGES = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Extension/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@executable_path/../../../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = app.spacemark.preview;
+				SDKROOT = macosx;
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		0C791F707DC0242C6AB8B08E /* Build configuration list for PBXProject "Spacemark" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				EB3A5CCC6083E21F3C515DE5 /* Debug */,
+				7A2DCB0AA2FB3766A41C47F1 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		74D477D42285116F35EE1CD1 /* Build configuration list for PBXNativeTarget "Spacemark" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				D5A0A3A93581B3A23762B8AC /* Debug */,
+				269B52126D1B68E113449EEC /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		A83D4091A652586EF4976675 /* Build configuration list for PBXNativeTarget "SpacemarkPreview" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				EE5E60A3818F2E0C0FDDA1F6 /* Debug */,
+				E41754B949BDD6035265D11D /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		9B739E6EF221B5AEEB48223B /* XCLocalSwiftPackageReference "Core" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Core;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		15B3222E984ACF84D56F82E9 /* SpacemarkCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = SpacemarkCore;
+		};
+		652D36E32D7BD8DF53BEA3E1 /* SpacemarkAssets */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = SpacemarkAssets;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = 0EF927CFCB92F4DCAB071F09 /* Project object */;
+}

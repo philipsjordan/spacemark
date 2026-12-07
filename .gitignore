@@ -1,0 +1,8 @@
+.DS_Store
+build/
+DerivedData/
+Core/.build/
+Core/.swiftpm/
+*.xcodeproj/xcuserdata/
+*.xcodeproj/project.xcworkspace/xcuserdata/
+Editor/node_modules/

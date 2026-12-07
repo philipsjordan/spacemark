@@ -1,0 +1,282 @@
+/* Spacemark — styling after systm's RichText: Geist, a 15/24 rhythm on a 4px grid,
+   #F7F7F7 wells and trays, hairline borders, a single blue accent. Follows light/dark. */
+
+:root {
+  color-scheme: light dark;
+
+  --bg: light-dark(#ffffff, oklch(0.17 0 0));
+  --bg-2: light-dark(#f7f7f7, oklch(0.197 0 0));
+  --surface: light-dark(#ffffff, oklch(0.225 0 0));
+  --fg: light-dark(oklch(0.21 0 0), oklch(0.95 0 0));
+  --fg-muted: light-dark(oklch(0.47 0 0), oklch(0.77 0 0));
+  --fg-subtle: light-dark(oklch(0.6 0 0), oklch(0.56 0 0));
+  --hairline: light-dark(oklch(0 0 0 / 0.07), oklch(1 0 0 / 0.08));
+  --border: light-dark(oklch(0.895 0 0), oklch(0.305 0 0));
+  --border-subtle: light-dark(oklch(0.916 0 0), oklch(0.275 0 0));
+  --accent: light-dark(oklch(0.5 0.176 262), oklch(0.8 0.132 262));
+  --accent-solid: oklch(0.54 0.209 262);
+  --shadow-xs: light-dark(0 1px 2px oklch(0 0 0 / 0.05), 0 1px 2px oklch(0 0 0 / 0.3));
+
+  --sans: 'Geist', ui-sans-serif, -apple-system, system-ui, sans-serif;
+  --serif: 'Geist Serif', ui-serif, 'New York', Georgia, serif;
+  --text: var(--sans);
+  --mono: 'Geist Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --tray-inset: 4px;
+  --radius-xs: 4px;
+  --radius-lg: 10px;
+}
+
+/* Theme and typeface, set from the viewer's toolbar */
+:root[data-theme='light'] { color-scheme: light; }
+:root[data-theme='dark'] { color-scheme: dark; }
+:root[data-font='serif'] { --text: var(--serif); }
+:root[data-font='serif'] body { font-size: 16px; line-height: 26px; }
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  background: var(--bg);
+}
+
+body {
+  color: var(--fg);
+  font-family: var(--text);
+  font-size: 15px;
+  line-height: 24px;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.doc {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 40px 32px 64px;
+  text-wrap: pretty;
+}
+
+/* Block rhythm: 12px between blocks, more air above headings */
+.doc > * { margin: 0; }
+.doc > * + * { margin-top: var(--space-3); }
+.doc > * + :is(h1, h2, h3, h4, h5, h6) { margin-top: var(--space-8); }
+.doc > :is(h1, h2, h3, h4, h5, h6) + * { margin-top: var(--space-2); }
+
+/* Headings: weight first, size only where a document needs it */
+h1, h2, h3, h4, h5, h6 {
+  margin: 0;
+  font-weight: 600;
+  text-wrap: balance;
+}
+h1 { font-size: 24px; line-height: 32px; letter-spacing: -0.02em; }
+h2 { font-size: 19px; line-height: 28px; letter-spacing: -0.01em; }
+h3 { font-size: 17px; line-height: 26px; }
+h4, h5, h6 { font-size: 15px; line-height: 24px; }
+h5, h6 { color: var(--fg-muted); }
+
+strong { font-weight: 600; }
+del { color: var(--fg-subtle); }
+
+a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in oklch, var(--accent) 35%, transparent);
+  text-underline-offset: 3px;
+}
+a:hover { text-decoration-color: currentColor; }
+
+img { max-width: 100%; height: auto; border-radius: var(--radius-lg); }
+
+/* Lists: lighter markers, nested lists step in */
+ul, ol { margin: 0; padding-left: 22px; }
+li + li { margin-top: var(--space-1); }
+li > :is(ul, ol) { margin-top: var(--space-1); }
+li > p + p { margin-top: var(--space-2); }
+li > p { margin: 0; }
+ul > li::marker { color: var(--fg-subtle); }
+ol > li::marker { color: var(--fg-subtle); font-variant-numeric: tabular-nums; }
+
+/* Task lists: a small box instead of a bullet */
+ul.tasks { padding-left: 0; list-style: none; }
+li.task { display: flex; gap: 10px; align-items: flex-start; }
+li.task > div { flex: 1; min-width: 0; }
+li.task .box {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  margin-top: 5px;
+  border-radius: var(--radius-xs);
+  box-shadow: inset 0 0 0 1.5px var(--border);
+}
+li.task[data-done] .box {
+  background: var(--accent-solid);
+  box-shadow: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M3.5 7.2l2.3 2.3 4.7-4.9' fill='none' stroke='white' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+li.task[data-done] > div { color: var(--fg-subtle); text-decoration: line-through; text-decoration-color: var(--border); }
+
+/* Quote: a soft bar and muted text */
+blockquote {
+  margin: 0;
+  padding: 0 0 0 14px;
+  border-left: 2px solid var(--border);
+  color: var(--fg-muted);
+}
+blockquote > * { margin: 0; }
+blockquote > * + * { margin-top: var(--space-2); }
+
+hr {
+  height: 1px;
+  margin-block: var(--space-6);
+  border: 0;
+  background: var(--hairline);
+}
+.doc > hr + *, .doc > * + hr { margin-top: var(--space-6); }
+
+/* Inline code: a small grey well */
+.icode {
+  padding: 1px 5px;
+  border-radius: var(--radius-xs);
+  background: var(--bg-2);
+  box-shadow: inset 0 0 0 1px var(--hairline);
+  font-family: var(--mono);
+  font-size: 0.86em;
+}
+
+/* Code block: the tray. Language in the grey strip, code in the white card */
+.code {
+  padding: 0 var(--tray-inset) var(--tray-inset);
+  border: 1px solid var(--border-subtle);
+  border-radius: calc(var(--radius-lg) + var(--tray-inset) + 1px);
+  background: var(--bg-2);
+}
+.code--bare { padding-top: var(--tray-inset); }
+.doc > .code { margin-top: var(--space-4); }
+.code__head {
+  display: flex;
+  align-items: center;
+  height: 30px;
+  padding: 0 8px;
+}
+.code__lang {
+  color: var(--fg-subtle);
+  font-family: var(--mono);
+  font-size: 12px;
+  text-transform: lowercase;
+}
+.code pre {
+  margin: 0;
+  padding: 12px 14px;
+  overflow-x: auto;
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow-xs);
+}
+.code code {
+  font-family: var(--mono);
+  font-size: 13px;
+  line-height: 20px;
+  tab-size: 2;
+  white-space: pre;
+}
+
+/* Table: the inline card. Header in the grey, rows split by hairlines */
+.table {
+  overflow-x: auto;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  line-height: 20px;
+  font-variant-numeric: tabular-nums;
+}
+th, td { padding: 8px 12px; text-align: left; vertical-align: top; }
+th { background: var(--bg-2); color: var(--fg-muted); font-weight: 500; white-space: nowrap; }
+tbody tr td { border-top: 1px solid var(--hairline); }
+
+/* GitHub alerts: a tinted bar with a small title */
+.alert {
+  padding: 10px 14px;
+  border-left: 2px solid var(--alert);
+  border-radius: 0 var(--radius-lg) var(--radius-lg) 0;
+  background: color-mix(in srgb, var(--alert) 8%, var(--bg));
+  --alert: var(--accent-solid);
+}
+.alert[data-kind='tip'] { --alert: oklch(0.6 0.15 155); }
+.alert[data-kind='important'] { --alert: oklch(0.56 0.2 300); }
+.alert[data-kind='warning'] { --alert: oklch(0.72 0.16 75); }
+.alert[data-kind='caution'] { --alert: oklch(0.58 0.2 27); }
+.alert > * { margin: 0; }
+.alert > * + * { margin-top: var(--space-1); }
+.alert__title { font-size: 13px; font-weight: 600; color: var(--alert); }
+
+/* Front matter: the grey tray with key/value rows */
+.props {
+  margin: 0;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-lg);
+  background: var(--bg-2);
+  font-size: 13px;
+  line-height: 20px;
+}
+.props__row { display: flex; gap: var(--space-3); padding: 2px 0; }
+.props dt { flex: none; width: 120px; color: var(--fg-subtle); overflow: hidden; text-overflow: ellipsis; }
+.props dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+.doc > .props + * { margin-top: var(--space-6); }
+
+/* Raw HTML from READMEs */
+details { padding: var(--space-2) var(--space-3); border-radius: var(--radius-lg); background: var(--bg-2); }
+summary { cursor: default; font-weight: 500; }
+kbd {
+  padding: 1px 5px;
+  border-radius: var(--radius-xs);
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--border), 0 1px 0 var(--border);
+  font-family: var(--text);
+  font-size: 12px;
+}
+
+/* In serif mode the small, UI-like parts (tables, properties, alert titles, keys) stay in Geist Sans */
+:root[data-font='serif'] :is(table, .props, .alert__title, kbd) { font-family: var(--sans); }
+
+/* Highlight (==text==): a light blue marker stroke with uneven, hand-drawn edges.
+   The stroke is a stretched SVG, repeated on every line a highlight wraps over. */
+mark {
+  --marker: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 20' preserveAspectRatio='none'%3E%3Cpath d='M0.6 5.6C18 3.6 34 4.9 52 3.9C68 3.1 84 4.2 99.2 2.9C99.9 6.4 99.4 9.8 99.9 13.2C100 15 99.6 16.4 99.3 17.6C80 16.6 63 17.9 44 17C28 16.4 14 17.8 0.2 17.1C0.7 13.6 0 9.6 0.6 5.6Z' fill='%23aed8ff' fill-opacity='0.82'/%3E%3Cpath d='M0.4 7.8C14 6.6 30 7.4 48 6.6C64 6 82 7 99.6 6.1C99.9 9 99.5 12.4 99.8 15C80 14.4 60 15.3 40 14.8C24 14.4 12 15.1 0.2 14.8C0.5 12.4 0.1 10 0.4 7.8Z' fill='%23aed8ff' fill-opacity='0.35'/%3E%3C/svg%3E");
+  --marker-dark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 20' preserveAspectRatio='none'%3E%3Cpath d='M0.6 5.6C18 3.6 34 4.9 52 3.9C68 3.1 84 4.2 99.2 2.9C99.9 6.4 99.4 9.8 99.9 13.2C100 15 99.6 16.4 99.3 17.6C80 16.6 63 17.9 44 17C28 16.4 14 17.8 0.2 17.1C0.7 13.6 0 9.6 0.6 5.6Z' fill='%233d7fc4' fill-opacity='0.5'/%3E%3Cpath d='M0.4 7.8C14 6.6 30 7.4 48 6.6C64 6 82 7 99.6 6.1C99.9 9 99.5 12.4 99.8 15C80 14.4 60 15.3 40 14.8C24 14.4 12 15.1 0.2 14.8C0.5 12.4 0.1 10 0.4 7.8Z' fill='%233d7fc4' fill-opacity='0.25'/%3E%3C/svg%3E");
+  margin: 0 -0.12em;
+  padding: 0.05em 0.26em;
+  background: var(--marker) center / 100% 100% no-repeat;
+  color: inherit;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) mark { background-image: var(--marker-dark); }
+}
+:root[data-theme='dark'] mark { background-image: var(--marker-dark); }
+
+/* Underline (<u>text</u>): a calm line in the text colour, set below the descenders like the links */
+u {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+/* Footnotes: small numbered links in the text, the notes listed at the end under a hairline */
+.fnref { font-size: 0.72em; line-height: 0; }
+.fnref a { padding: 0 1px; text-decoration: none; }
+.footnotes { margin-top: var(--space-8); padding-top: var(--space-4); border-top: 1px solid var(--hairline); color: var(--fg-muted); font-size: 13px; line-height: 20px; }
+.footnotes ol { padding-left: 20px; }
+.footnotes li + li { margin-top: var(--space-1); }
+.fnback { margin-left: 4px; text-decoration: none; }

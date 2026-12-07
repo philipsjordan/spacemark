@@ -1,0 +1,105 @@
+name: Spacemark
+options:
+  bundleIdPrefix: app.spacemark
+  deploymentTarget:
+    macOS: "14.0"
+  createIntermediateGroups: true
+
+packages:
+  SpacemarkCore:
+    path: Core
+
+settings:
+  base:
+    MARKETING_VERSION: "0.1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    SWIFT_VERSION: "5.0"
+    # Signs to run locally. Set DEVELOPMENT_TEAM and a Developer ID for builds you hand out.
+    CODE_SIGN_IDENTITY: "-"
+    CODE_SIGN_STYLE: Manual
+    ENABLE_HARDENED_RUNTIME: YES
+  configs:
+    Release:
+      # Small and lean: optimise for size, drop unused code and symbols
+      SWIFT_OPTIMIZATION_LEVEL: -Osize
+      SWIFT_COMPILATION_MODE: wholemodule
+      DEAD_CODE_STRIPPING: YES
+      DEPLOYMENT_POSTPROCESSING: YES
+      STRIP_INSTALLED_PRODUCT: YES
+      STRIP_STYLE: all
+      STRIP_SWIFT_SYMBOLS: YES
+      DEBUG_INFORMATION_FORMAT: dwarf-with-dsym
+
+targets:
+  Spacemark:
+    type: application
+    platform: macOS
+    sources:
+      - path: App
+        excludes: [AppIcon.icon/**]
+      - path: App/AppIcon.icon
+        type: file
+        buildPhase: resources
+    dependencies:
+      - target: SpacemarkPreview
+        embed: true
+      - package: SpacemarkCore
+        product: SpacemarkAssets # fonts, CSS and the editor page; the app has no markdown parser
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: app.spacemark
+        CODE_SIGN_ENTITLEMENTS: App/Spacemark.entitlements
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        GENERATE_INFOPLIST_FILE: NO
+    info:
+      path: App/Info.plist
+      properties:
+        CFBundleDisplayName: Spacemark
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        LSApplicationCategoryType: public.app-category.utilities
+        NSHumanReadableCopyright: Free and open source, MIT licence
+        NSPrincipalClass: NSApplication
+        # Spacemark can open Markdown files. "Alternate" so it never takes over until you switch it on.
+        CFBundleDocumentTypes:
+          - CFBundleTypeName: Markdown document
+            CFBundleTypeRole: Editor
+            LSHandlerRank: Alternate
+            LSItemContentTypes: [net.daringfireball.markdown]
+            NSDocumentClass: $(PRODUCT_MODULE_NAME).MarkdownDocument
+        # Declare markdown so Finder maps .md files to the type the extension previews.
+        UTImportedTypeDeclarations:
+          - UTTypeIdentifier: net.daringfireball.markdown
+            UTTypeDescription: Markdown document
+            UTTypeConformsTo: [public.plain-text]
+            UTTypeTagSpecification:
+              public.filename-extension: [md, markdown, mdown, mkd, mkdn, mdwn, mdtxt, mdtext]
+              public.mime-type: [text/markdown]
+
+  SpacemarkPreview:
+    type: app-extension
+    platform: macOS
+    sources: [Extension]
+    dependencies:
+      - package: SpacemarkCore
+        product: SpacemarkCore # the markdown → HTML renderer
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: app.spacemark.preview
+        CODE_SIGN_ENTITLEMENTS: Extension/SpacemarkPreview.entitlements
+        GENERATE_INFOPLIST_FILE: NO
+    info:
+      path: Extension/Info.plist
+      properties:
+        CFBundleDisplayName: Spacemark Preview
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.quicklook.preview
+          NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).PreviewProvider
+          NSExtensionAttributes:
+            QLIsDataBasedPreview: true
+            QLSupportsSearchableItems: false
+            QLSupportedContentTypes:
+              - net.daringfireball.markdown
+              - public.markdown

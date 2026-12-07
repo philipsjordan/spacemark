@@ -1,0 +1,406 @@
+/* Edit mode: the same page as Read, editable, with a systm formatting bar on top. */
+
+/* systm tokens used by the bar, tooltip and menu */
+:root {
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --glide: 220ms cubic-bezier(0.22, 1, 0.36, 1);
+  --track: light-dark(oklch(0.965 0 0), oklch(0.225 0 0));
+  --indicator: light-dark(#ffffff, oklch(0.305 0 0));
+  --indicator-shadow: 0 0 0 0.5px light-dark(oklch(0 0 0 / 0.08), oklch(1 0 0 / 0.08)), 0 1px 2px light-dark(oklch(0 0 0 / 0.08), oklch(0 0 0 / 0.4));
+  --overlay: light-dark(#ffffff, oklch(0.25 0 0));
+  --hover: light-dark(#f7f7f7, oklch(1 0 0 / 0.07));
+  --shadow-menu: 0 1px 2px light-dark(oklch(0 0 0 / 0.04), oklch(0 0 0 / 0.3)), 0 6px 16px -4px light-dark(oklch(0 0 0 / 0.08), oklch(0 0 0 / 0.45));
+  --shadow-sm: 0 1px 2px light-dark(oklch(0.25 0.02 0 / 0.08), oklch(0 0 0 / 0.4)), 0 2px 6px light-dark(oklch(0.25 0.02 0 / 0.08), oklch(0 0 0 / 0.4));
+}
+
+/* The bar: systm's Popover card, floating at the bottom of the window, raised off the page with the large
+   shadow. Card radius = item radius + padding, so the corners are concentric. */
+.bar {
+  --_pad: 4px;
+  --_item-r: 8px;
+  --_h: 34px;
+  position: fixed;
+  left: 50%;
+  bottom: 18px;
+  z-index: 10;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: var(--_pad);
+  border-radius: calc(var(--_item-r) + var(--_pad));
+  background: var(--overlay); /* opaque: nothing on the page shows through */
+  box-shadow:
+    0 0 0 1px light-dark(oklch(0 0 0 / 0.08), oklch(1 0 0 / 0.1)),
+    0 4px 8px light-dark(oklch(0.25 0.02 0 / 0.08), oklch(0 0 0 / 0.4)),
+    0 16px 40px light-dark(oklch(0.25 0.02 0 / 0.14), oklch(0 0 0 / 0.55));
+  translate: -50% 0;
+  font-family: var(--sans);
+  -webkit-user-select: none;
+  user-select: none;
+}
+.bar__btn {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-width: var(--_h);
+  height: var(--_h);
+  padding: 0;
+  border: 0;
+  border-radius: var(--_item-r);
+  background: transparent;
+  color: var(--fg-subtle);
+  font: inherit;
+  cursor: default;
+  outline: none;
+  transition: color 220ms var(--ease-standard), background-color 220ms var(--ease-standard), box-shadow 220ms var(--ease-standard);
+}
+.bar__btn svg { display: block; flex: none; width: 18px; height: 18px; }
+.bar__btn:hover { color: var(--fg-muted); }
+.bar__btn:focus-visible { box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent-solid) 50%, transparent); }
+/* Active format: systm's "on" look, a soft accent tint with accent ink (white would vanish on the white card) */
+.bar__btn[data-on] {
+  color: var(--accent);
+  background: light-dark(oklch(0.954 0.035 262), oklch(0.3 0.06 262));
+}
+.bar__btn--menu.bar__btn--chevron { padding: 0 4px 0 7px; }
+.bar__btn--menu svg:last-child { width: 16px; height: 16px; margin-left: -1px; opacity: 0.7; }
+.bar__sep { flex: none; width: 1px; height: 18px; margin: 0 4px; background: light-dark(oklch(0 0 0 / 0.1), oklch(1 0 0 / 0.1)); }
+
+/* Hover: a soft grey pill that fades in, follows the pointer, darkens when pressed */
+.bar__hover {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 0;
+  width: var(--w, 0);
+  height: var(--h, var(--_h));
+  border-radius: var(--_item-r);
+  background: light-dark(oklch(0 0 0 / 0.05), oklch(1 0 0 / 0.06));
+  translate: var(--x, 0) var(--y, 0);
+  opacity: 0;
+  scale: 0.96;
+  pointer-events: none;
+  transition: opacity 160ms var(--ease-standard), scale 200ms var(--ease-out), background-color 120ms, translate var(--glide), width var(--glide), height var(--glide);
+}
+.bar__hover[data-shown] { opacity: 1; scale: 1; }
+.bar__hover[data-pressed] { background: light-dark(oklch(0 0 0 / 0.09), oklch(1 0 0 / 0.1)); scale: 0.97; }
+.bar__hover:not([data-shown]) { transition: opacity 160ms var(--ease-standard), scale 200ms var(--ease-out); }
+
+/* Tooltip: black, 6px above, radius 6, 12/16 medium, keys as soft chips */
+.tip {
+  position: absolute;
+  bottom: calc(100% + 6px);
+  z-index: 20;
+  display: none;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: light-dark(#000000, oklch(0.95 0 0));
+  color: light-dark(#ffffff, oklch(0.17 0 0));
+  box-shadow: var(--shadow-sm);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  white-space: nowrap;
+  pointer-events: none;
+  translate: -50% 0;
+  animation: tip-in 140ms var(--ease-out);
+}
+.tip[data-shown] { display: inline-flex; }
+.tip__keys { display: inline-flex; gap: 2px; }
+.tip__keys kbd {
+  min-width: 16px;
+  padding: 0 3px;
+  border-radius: 4px;
+  background: color-mix(in oklch, currentColor 16%, transparent);
+  box-shadow: none;
+  font: inherit;
+  font-size: 11px;
+  line-height: 16px;
+  text-align: center;
+  opacity: 0.85;
+}
+@keyframes tip-in { from { opacity: 0; scale: 0.96; } }
+
+/* Menu: the Popover card (radius 12, hairline, menu shadow, 4px in), opening above its trigger */
+.menu {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  z-index: 30;
+  display: none;
+  min-width: 220px;
+  padding: 4px;
+  border: 1px solid var(--hairline);
+  border-radius: 12px;
+  background: var(--overlay);
+  box-shadow: var(--shadow-menu);
+  color: var(--fg);
+  transform-origin: bottom left;
+  animation: menu-in 140ms var(--ease-out);
+}
+.menu[data-open] { display: block; }
+@keyframes menu-in { from { opacity: 0; scale: 0.97; } }
+/* Rows: 36px, 8px around 13/20 text, a 16px icon 10px from the label; concentric radius 12 − 4 − 1 */
+.menu__item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 8px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--fg);
+  font: inherit;
+  font-size: 13px;
+  line-height: 20px;
+  font-weight: 400;
+  text-align: left;
+  cursor: default;
+  outline: none;
+}
+/* Hover: one pill that glides between rows, like the bar's (systm SegmentedControl logic) */
+.menu__item { position: relative; z-index: 1; }
+.menu__hover {
+  position: absolute;
+  top: 0;
+  left: 4px;
+  right: 4px;
+  z-index: 0;
+  height: var(--h, 36px);
+  border-radius: 7px;
+  background: var(--hover);
+  translate: 0 var(--y, 0);
+  opacity: 0;
+  scale: 0.98;
+  pointer-events: none;
+  transition: opacity 160ms var(--ease-standard), scale 200ms var(--ease-out), background-color 120ms, translate var(--glide), height var(--glide);
+}
+.menu__hover[data-shown] { opacity: 1; scale: 1; }
+.menu__hover[data-pressed] { background: light-dark(oklch(0.936 0 0), oklch(1 0 0 / 0.11)); scale: 0.99; }
+.menu__hover:not([data-shown]) { transition: opacity 160ms var(--ease-standard), scale 200ms var(--ease-out); }
+.menu__item > svg { flex: none; color: var(--fg-muted); }
+.menu__text { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.menu__keys { display: inline-flex; gap: 1px; margin-left: 16px; color: var(--fg-subtle); font-size: 12px; line-height: 16px; }
+.menu__keys kbd { min-width: 12px; padding: 0; background: none; box-shadow: none; font: inherit; text-align: center; }
+.menu__check { display: inline-flex; width: 16px; color: var(--fg); }
+
+@media (prefers-reduced-motion: reduce) {
+  .bar__hover, .menu__hover, .tip, .menu { transition: none !important; animation: none !important; }
+}
+
+/* The editable page */
+.editor { outline: none; padding-top: 40px; padding-bottom: 140px; caret-color: var(--accent-solid); }
+.editor ::selection { background: color-mix(in srgb, var(--accent-solid) 22%, transparent); }
+.editor-props { max-width: 720px; margin: 0 auto; padding: 40px 32px 0; }
+.editor-props + .pane__mount .editor { padding-top: 24px; }
+
+/* One pane per open tab; only the open tab's shows, with a short fade */
+.pane { display: none; }
+.pane[data-active] { display: block; animation: pane-in 140ms cubic-bezier(0.2, 0, 0, 1); }
+@keyframes pane-in { from { opacity: 0; } }
+
+/* ProseMirror writes plain elements, so map Read's classes onto them */
+.editor code:not(pre code) {
+  padding: 1px 5px;
+  border-radius: var(--radius-xs);
+  background: var(--bg-2);
+  box-shadow: inset 0 0 0 1px var(--hairline);
+  font-family: var(--mono);
+  font-size: 0.86em;
+}
+.editor pre {
+  margin-inline: 5px;
+  padding: 12px 14px;
+  overflow-x: auto;
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  /* The grey tray around the white card, as in Read */
+  box-shadow: var(--shadow-xs), 0 0 0 4px var(--bg-2), 0 0 0 5px var(--border-subtle);
+}
+.editor > pre { margin-top: 20px; margin-bottom: 4px; }
+.editor pre code { font-family: var(--mono); font-size: 13px; line-height: 20px; white-space: pre; }
+
+.editor table {
+  width: 100%;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-lg);
+  border-collapse: separate;
+  border-spacing: 0;
+  overflow: hidden;
+  background: var(--surface);
+  font-size: 13px;
+  line-height: 20px;
+}
+.editor th, .editor td { padding: 8px 12px; text-align: left; vertical-align: top; min-width: 60px; }
+.editor th { background: var(--bg-2); color: var(--fg-muted); font-weight: 500; }
+.editor tr + tr td, .editor tr + tr th { border-top: 1px solid var(--hairline); }
+.editor td > p, .editor th > p { margin: 0; }
+.editor .selectedCell { background: color-mix(in srgb, var(--accent-solid) 10%, transparent); }
+
+/* Checklists: the same small box as Read, clickable */
+.editor li[data-item-type='task'] { position: relative; list-style: none; padding-left: 24px; margin-left: -22px; }
+.editor li[data-item-type='task']::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 5px;
+  width: 14px;
+  height: 14px;
+  border-radius: var(--radius-xs);
+  box-shadow: inset 0 0 0 1.5px var(--border);
+  cursor: default;
+}
+.editor li[data-item-type='task'][data-checked='true']::before {
+  background: var(--accent-solid);
+  box-shadow: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M3.5 7.2l2.3 2.3 4.7-4.9' fill='none' stroke='white' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+.editor li[data-item-type='task'][data-checked='true'] > * { color: var(--fg-subtle); text-decoration: line-through; text-decoration-color: var(--border); }
+.editor li > p { margin: 0; }
+.editor hr { margin-block: var(--space-6); }
+.editor hr.ProseMirror-selectednode { outline: 2px solid color-mix(in srgb, var(--accent-solid) 40%, transparent); }
+
+/* ProseMirror's own required styles */
+.ProseMirror { position: relative; word-wrap: break-word; white-space: pre-wrap; white-space: break-spaces; font-variant-ligatures: none; }
+.ProseMirror pre { white-space: pre-wrap; }
+.ProseMirror-gapcursor { display: none; pointer-events: none; position: absolute; }
+.ProseMirror-gapcursor::after { content: ''; display: block; position: absolute; top: -2px; width: 20px; border-top: 1px solid var(--fg); }
+.ProseMirror-focused .ProseMirror-gapcursor { display: block; }
+.ProseMirror-hideselection *::selection { background: transparent; }
+
+/* Printing: just the page */
+@media print {
+  .bar, .tip, .menu { display: none !important; }
+  .editor { padding-bottom: 0; }
+}
+
+/* Toolbar on the left: the same bar standing up, centred on the left edge. Menus and tooltips open to its right,
+   the chevrons go so every button is the same square, and the page moves over so the bar never covers text. */
+:root[data-bar='left'] .bar {
+  left: 16px;
+  top: 50%;
+  bottom: auto;
+  flex-direction: column;
+  translate: 0 -50%;
+}
+:root[data-bar='left'] .bar__sep { width: 18px; height: 1px; margin: 4px 0; }
+:root[data-bar='left'] .bar__btn--chevron svg:last-child { display: none; }
+:root[data-bar='left'] .bar__btn--menu.bar__btn--chevron { padding: 0; }
+:root[data-bar='left'] .tip { bottom: auto; left: calc(100% + 8px); translate: 0 -50%; }
+:root[data-bar='left'] .menu { bottom: auto; left: calc(100% + 8px); right: auto; }
+:root[data-bar='left'] body { padding-left: 64px; }
+:root[data-bar='left'] .editor { padding-bottom: 64px; }
+
+/* Link field: a one-line systm popover card right above the text being linked */
+.link-card {
+  position: fixed;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  width: 360px;
+  max-width: calc(100vw - 24px);
+  height: 44px;
+  padding: 4px 4px 4px 14px;
+  border-radius: 12px;
+  background: var(--overlay);
+  box-shadow:
+    0 0 0 1px light-dark(oklch(0 0 0 / 0.08), oklch(1 0 0 / 0.1)),
+    0 4px 8px light-dark(oklch(0.25 0.02 0 / 0.08), oklch(0 0 0 / 0.4)),
+    0 16px 40px light-dark(oklch(0.25 0.02 0 / 0.14), oklch(0 0 0 / 0.55));
+  font-family: var(--sans);
+  animation: menu-in 140ms var(--ease-out);
+}
+.link-card__input {
+  flex: 1;
+  min-width: 0;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--fg);
+  font: 14px/36px var(--sans);
+}
+.link-card__input::placeholder { color: var(--fg-subtle); }
+.link-card__sep { flex: none; width: 1px; height: 20px; margin: 0 4px 0 8px; background: light-dark(oklch(0 0 0 / 0.1), oklch(1 0 0 / 0.1)); }
+.link-card__btn {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--fg-muted);
+  cursor: default;
+  transition: background-color 140ms var(--ease-standard), color 140ms var(--ease-standard);
+}
+.link-card__btn:hover { background: var(--hover); color: var(--fg); }
+.link-card__btn:active { scale: 0.97; }
+.link-card__btn svg { width: 18px; height: 18px; }
+.link-card__btn[data-act='remove']:hover { color: light-dark(oklch(0.5 0.18 27), oklch(0.78 0.12 25)); }
+
+/* The text being linked stays highlighted while focus is in the field */
+.editor .link-target { background: color-mix(in srgb, var(--accent-solid) 24%, transparent); border-radius: 3px; }
+
+/* Toast: systm's card, just above the formatting bar (bottom-left when the bar stands on the left) */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 76px;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 360px;
+  max-width: calc(100vw - 32px);
+  min-height: 60px;
+  padding: 12px 16px 12px 12px;
+  border-radius: 12px;
+  background: var(--overlay);
+  color: var(--fg);
+  box-shadow: 0 0 0 1px var(--hairline),
+    0 1px 2px light-dark(oklch(0 0 0 / 0.04), oklch(0 0 0 / 0.3)), 0 6px 16px -4px light-dark(oklch(0 0 0 / 0.08), oklch(0 0 0 / 0.45));
+  font-family: var(--sans);
+  translate: -50% 0;
+  opacity: 0;
+  transform: translateY(16px) scale(0.97);
+  filter: blur(6px);
+  transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1), opacity 300ms cubic-bezier(0.22, 1, 0.36, 1), filter 420ms cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+.toast[data-mounted] { opacity: 1; transform: none; filter: blur(0); }
+.toast[data-removing] { opacity: 0; transform: translateY(12px) scale(0.96); }
+:root[data-bar='left'] .toast { bottom: 16px; }
+.toast__visual { display: grid; flex: none; place-items: center; width: 32px; height: 32px; }
+.toast__dot { width: 8px; height: 8px; border-radius: 50%; background: light-dark(oklch(0.72 0.16 75), oklch(0.78 0.16 75)); }
+.toast__text { display: flex; flex-direction: column; min-width: 0; }
+.toast__title { font-size: 13px; line-height: 20px; font-weight: 500; }
+.toast__desc { color: var(--fg-subtle); font-size: 12px; line-height: 16px; }
+@media (prefers-reduced-motion: reduce) { .toast { transition: opacity 120ms linear; filter: none; transform: none; } }
+
+/* GitHub alerts in the editor: the same tint as the Space preview; the [!NOTE] marker stays editable, set small */
+.editor blockquote.alert {
+  --alert: var(--accent-solid);
+  padding: 10px 14px;
+  border-left: 2px solid var(--alert);
+  border-radius: 0 var(--radius-lg) var(--radius-lg) 0;
+  background: color-mix(in srgb, var(--alert) 8%, var(--bg));
+  color: var(--fg);
+}
+.editor blockquote.alert[data-kind='tip'] { --alert: oklch(0.6 0.15 155); }
+.editor blockquote.alert[data-kind='important'] { --alert: oklch(0.56 0.2 300); }
+.editor blockquote.alert[data-kind='warning'] { --alert: oklch(0.72 0.16 75); }
+.editor blockquote.alert[data-kind='caution'] { --alert: oklch(0.58 0.2 27); }
+.editor .alert__marker { color: var(--alert); font-size: 13px; font-weight: 600; letter-spacing: 0.01em; }

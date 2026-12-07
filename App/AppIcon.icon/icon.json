@@ -1,0 +1,17 @@
+{
+  "fill" : {
+    "automatic-gradient" : "srgb:0.07769,0.07769,0.07769,1.00000"
+  },
+  "groups" : [
+    {
+      "layers" : [
+        { "glass" : true, "image-name" : "Md.svg", "name" : "Md" },
+        { "glass" : true, "image-name" : "Dot.svg", "name" : "Dot" }
+      ],
+      "name" : "Mark",
+      "shadow" : { "kind" : "neutral", "opacity" : 0.5 },
+      "translucency" : { "enabled" : true, "value" : 0.4 }
+    }
+  ],
+  "supported-platforms" : { "squares" : [ "macOS" ] }
+}
