@@ -209,7 +209,7 @@ struct TabStripView: View {
                 .onHover { inside in if !inside { hovered = nil; withAnimation(fade) { hoverShown = false } } }
                 .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
             }
-            trailing.padding(.trailing, 10)
+            trailing.padding(.trailing, 8) // the 28pt buttons get 8pt on top, bottom and right
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading) // chips centred, level with the traffic lights
         .background(WindowDragArea())

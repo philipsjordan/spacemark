@@ -28,7 +28,7 @@ final class DocumentContentController: NSViewController {
 
     let tabs = TabStripModel()
     /// The tab strip fills the title bar; the traffic lights sit on its left.
-    static let tabStripHeight: CGFloat = 52
+    static let tabStripHeight: CGFloat = 44 // 6pt above and below the 32pt tabs
 
     override func loadView() {
         view = NSView()
