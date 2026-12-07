@@ -138,7 +138,7 @@ struct ViewActions: View {
     }
 }
 
-/// systm's ghost IconButton: 28pt, radius 8, a #F7F7F7 hover rectangle, pressed darker and a touch smaller.
+/// systm's ghost IconButton on the tab strip: 28pt, radius 8, a tray hover rectangle, pressed darker and a touch smaller.
 struct SystmIconButton: View {
     let icon: NSImage?
     let label: String
@@ -150,7 +150,7 @@ struct SystmIconButton: View {
     var body: some View {
         ZStack {
             RoundedRectangle(cornerRadius: 8, style: .continuous)
-                .fill(pressed ? SystmColors.pressed(scheme) : hovered ? SystmColors.hover(scheme) : .clear)
+                .fill(pressed ? SystmColors.trayPressed(scheme) : hovered ? SystmColors.trayHover(scheme) : .clear)
             if let icon {
                 Image(nsImage: icon).renderingMode(.template)
                     .foregroundStyle(hovered ? SystmColors.fg(scheme) : SystmColors.fgMuted(scheme))
@@ -182,6 +182,9 @@ enum SystmColors {
     static func fgSubtle(_ s: ColorScheme) -> Color { s == .dark ? Color(white: 0.5) : Color(white: 0.55) }
     static func hover(_ s: ColorScheme) -> Color { s == .dark ? .white.opacity(0.07) : Color(white: 0.969) }
     static func pressed(_ s: ColorScheme) -> Color { s == .dark ? .white.opacity(0.11) : Color(white: 0.93) }
+    /// On the grey tab strip the light hover moves a step up the scale, like systm's Banner (neutral-4 and -5)
+    static func trayHover(_ s: ColorScheme) -> Color { s == .dark ? hover(s) : Color(white: 0.9163) } // #EAEAEA
+    static func trayPressed(_ s: ColorScheme) -> Color { s == .dark ? pressed(s) : Color(white: 0.8904) } // #E3E3E3
     static func overlay(_ s: ColorScheme) -> Color { s == .dark ? Color(white: 0.17) : .white }
     static func secondary(_ s: ColorScheme) -> Color { s == .dark ? Color(white: 0.105) : Color(white: 0.969) } // bg-secondary
     static func surface(_ s: ColorScheme) -> Color { s == .dark ? Color(white: 0.155) : .white } // bg-surface

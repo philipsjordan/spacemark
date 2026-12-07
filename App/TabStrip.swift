@@ -355,7 +355,7 @@ struct TabStripView: View {
     /// Hover: one grey rectangle that glides between tabs (systm useGlide). The open tab has its own surface.
     private var glidePill: some View {
         RoundedRectangle(cornerRadius: 9, style: .continuous)
-            .fill(SystmColors.hover(scheme))
+            .fill(SystmColors.trayHover(scheme))
             .frame(width: hoverRect.width, height: hoverRect.height)
             .offset(x: hoverRect.minX, y: hoverRect.minY)
             .opacity(hoverShown ? 1 : 0)
