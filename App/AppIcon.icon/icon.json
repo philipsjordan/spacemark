@@ -1,17 +1,35 @@
 {
   "fill" : {
-    "automatic-gradient" : "srgb:0.07769,0.07769,0.07769,1.00000"
+    "solid" : "srgb:0.92500,0.92500,0.93500,1.00000"
   },
   "groups" : [
     {
       "layers" : [
-        { "glass" : true, "image-name" : "Md.svg", "name" : "Md" },
-        { "glass" : true, "image-name" : "Dot.svg", "name" : "Dot" }
+        {
+          "glass" : false,
+          "image-name" : "Bookmark.png",
+          "name" : "Porcelain hash and black ribbon"
+        },
+        {
+          "glass" : false,
+          "image-name" : "Bookcloth.png",
+          "name" : "White bookcloth"
+        }
       ],
-      "name" : "Mark",
-      "shadow" : { "kind" : "neutral", "opacity" : 0.5 },
-      "translucency" : { "enabled" : true, "value" : 0.4 }
+      "lighting" : "individual",
+      "name" : "Spacemark",
+      "shadow" : {
+        "kind" : "neutral",
+        "opacity" : 0
+      },
+      "specular" : false,
+      "translucency" : {
+        "enabled" : false,
+        "value" : 0.5
+      }
     }
   ],
-  "supported-platforms" : { "squares" : [ "macOS" ] }
+  "supported-platforms" : {
+    "squares" : "shared"
+  }
 }
