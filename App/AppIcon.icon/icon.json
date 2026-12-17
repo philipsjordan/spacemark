@@ -1,35 +1,8 @@
 {
-  "fill" : {
-    "solid" : "srgb:0.92500,0.92500,0.93500,1.00000"
-  },
-  "groups" : [
-    {
-      "layers" : [
-        {
-          "glass" : false,
-          "image-name" : "Bookmark.png",
-          "name" : "Porcelain hash and black ribbon"
-        },
-        {
-          "glass" : false,
-          "image-name" : "Bookcloth.png",
-          "name" : "White bookcloth"
-        }
-      ],
-      "lighting" : "individual",
-      "name" : "Spacemark",
-      "shadow" : {
-        "kind" : "neutral",
-        "opacity" : 0
-      },
-      "specular" : false,
-      "translucency" : {
-        "enabled" : false,
-        "value" : 0.5
-      }
-    }
-  ],
-  "supported-platforms" : {
-    "squares" : "shared"
-  }
+ "fill":{"solid":"srgb:0.92500,0.92500,0.93500,1.00000"},
+ "groups":[{
+ "layers":[{"glass":false,"image-name-specializations":[{"value":"Light.png"},{"appearance":"dark","value":"Dark.png"}],"name":"Woven bookmark"}],
+ "lighting":"individual","name":"Spacemark","shadow":{"kind":"neutral","opacity":0},"specular":false,"translucency":{"enabled":false,"value":0.5}
+ }],
+ "supported-platforms":{"squares":"shared"}
 }
